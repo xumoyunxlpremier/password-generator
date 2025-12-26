@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Password Generator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="shortcut icon" href="/favicon.ico" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+</head>
+
+<body>
+    <div class="welcome-screen" id="welcomeScreen">
+        <div class="welcome-content">
+            <h1>Xush kelibsan brodar!</h1>
+            <p>Kuchli va xavfsiz parol yaratishda <span class="error">qiynalyapsanmi?</span> Men ham😂 Ushbu saytni
+                topmagunimcha.</p>
+            <button class="start-btn" id="startBtn">Boshlash</button>
+        </div>
+    </div>
+
+    <div class="container">
+        <button class="guide-btn" id="guideBtn">Quick Guide
+        </button>
+
+        <div class="guide-modal" id="guideModal">
+            <div class="guide-content">
+                <button class="guide-close" id="guideClose">X</button>
+                <h2>How This Site Works</h2>
+                <p><strong>1. Character Length:</strong> Parol uzunligini 0 dan 20 gacha belgilang.</p>
+                <p><strong>2. Options:</strong> Parolingizda qanday belgilar bo'lishini tanlang:</p>
+                <p>• Katta harflar (A-Z)</p>
+                <p>• Kichik harflar (a-z)</p>
+                <p>• Raqamlar (0-9)</p>
+                <p>• Maxsus belgilar (!@#$...)</p>
+                <p><strong>3. Strength:</strong> Parol qanchalik kuchli ekanligini ko'rsatadi.</p>
+                <p><strong>4. Generate:</strong> Yangi parol yaratish uchun tugmani bosing.</p>
+                <p><strong>5. Copy:</strong> Parolni nusxalash uchun nusxa tugmasini bosing.</p>
+            </div>
+        </div>
+
+        <div class="password-display">
+            <div id="passwordText" class="password-text placeholder">Random password</div>
+            <button class="copy-btn" id="copyBtn">
+                <div class="copy-notification" id="copyNotification">Copied!</div>
+                <svg class="copy-icon" viewBox="0 0 24 24">
+                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                </svg>
+            </button>
+        </div>
+
+        <div class="settings">
+            <div class="char-length">
+                <span class="char-length-label">Character Length</span>
+                <span class="char-length-value" id="charValue">0</span>
+            </div>
+
+            <input type="range" min="0" max="20" value="0" class="slider" id="charSlider">
+
+            <div class="options">
+                <div class="option">
+                    <input type="checkbox" id="uppercase" class="checkbox">
+                    <label for="uppercase" class="option-label">Include Uppercase Letters</label>
+                </div>
+                <div class="option">
+                    <input type="checkbox" id="lowercase" class="checkbox">
+                    <label for="lowercase" class="option-label">Include Lowercase Letters</label>
+                </div>
+                <div class="option">
+                    <input type="checkbox" id="numbers" class="checkbox">
+                    <label for="numbers" class="option-label">Include Numbers</label>
+                </div>
+                <div class="option">
+                    <input type="checkbox" id="symbols" class="checkbox">
+                    <label for="symbols" class="option-label">Include Symbols</label>
+                </div>
+            </div>
+
+            <div class="strength-container">
+                <span class="strength-label">Strength</span>
+                <div class="strength-indicator">
+                    <span class="strength-text" id="strengthText">TOO WEAK!</span>
+                    <div class="strength-bars">
+                        <div class="strength-bar" id="bar1"></div>
+                        <div class="strength-bar" id="bar2"></div>
+                        <div class="strength-bar" id="bar3"></div>
+                        <div class="strength-bar" id="bar4"></div>
+                    </div>
+                </div>
+            </div>
+
+            <button class="generate-btn" id="generateBtn">Generate</button>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+
+</html>
